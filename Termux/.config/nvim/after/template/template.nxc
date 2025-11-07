@@ -1,0 +1,19 @@
+
+/*==================== PROGRAM ==============================
+ * Program: <+name+>
+ * Description: <+description+>
+ * Date of Create: <+date+>
+ * Update in: <+update+>
+ * Author:Jefferson Bezerra dos Santos
+ *===========================================================
+ */
+
+
+/*=================== FUNCTION MAIN () ======================
+ * Function: main()
+ * Description: <+description+>
+ * ==========================================================
+ */
+task main(){
+    <+code+>
+}/*----------End of function-----------------*/

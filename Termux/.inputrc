@@ -1,0 +1,10 @@
+set editing-mode vi
+set show-mode-in-prompt on
+
+# Inserção (λ verde)
+ set vi-ins-mode-string "\1\e[1;32m\2 ƒ \1\e[0m\2"
+#
+# # Comando (λ azul)
+ set vi-cmd-mode-string "\1\e[1;34m\2 ƒ \1\e[0m\2"
+
+

@@ -1,0 +1,7 @@
+"Load template in *c
+au BufNewFile,BufRead *.ino  :set filetype=arduino
+au BufNewFile *.ino :r $HOME/.config/nvim/after/template/template.ino
+au BufNewFile *.ino :normal ggdd
+au BufNewFile *.ino :!arduino-cli board attach -p /dev/ttyACM0 -b arduino:avr:uno %   
+au BufNewFile *.ino :!arduino-cli compile --build-path ./build  && cp build/compile_commands.json .  && rm -rf build/ .cache/ 
+

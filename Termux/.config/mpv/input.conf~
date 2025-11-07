@@ -1,0 +1,27 @@
+# ─── Vim-style controls ───
+h seek -5        # esquerda = voltar 5s
+l seek 5         # direita = avançar 5s
+j add volume -5  # baixo = diminuir volume
+k add volume 5   # cima = aumentar volume
+
+# ─── Controles básicos ───
+space cycle pause        # pausa/play
+q quit                   # sair
+Q quit-watch-later       # sair sem salvar posição
+p playlist-next          # próxima da lista
+P playlist-prev          # anterior da lista
+
+# ─── Outras funcionalidades ───
+m cycle mute             # alterna mudo
+f cycle fullscreen       # alterna tela cheia
+< add speed -0.1         # diminuir velocidade
+> add speed 0.1          # aumentar velocidade
+r add chapter -1         # capítulo anterior
+t add chapter 1          # próximo capítulo
+z add sub-delay -0.1     # adiar legenda
+x add sub-delay 0.1      # adiantar legenda
+v cycle sub              # alternar legenda
+b cycle audio            # alternar faixa de áudio
+
+# ─── Atalhos extras ───
+c show-text "⌨️ Comandos estilo Vim ativados!" 3000

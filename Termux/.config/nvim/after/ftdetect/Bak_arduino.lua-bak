@@ -1,0 +1,61 @@
+-- Configuração para carregar templates e configurar o ambiente Arduino
+
+-- Define o tipo de arquivo para .ino como 'arduino'
+vim.api.nvim_create_autocmd({ "BufNewFile", "BufRead" }, {
+    pattern = "*.ino",
+    callback = function()
+        vim.bo.filetype = "arduino" -- Define o tipo de arquivo como 'arduino'
+    end,
+})
+
+-- Carrega o template ao criar um novo arquivo .ino
+vim.api.nvim_create_autocmd("BufNewFile", {
+    pattern = "*.ino",
+    callback = function()
+        -- Lê o conteúdo do template e insere no buffer
+        vim.cmd("read $HOME/.config/nvim/after/template/template.ino")
+        -- Move o cursor para o início do arquivo e remove a linha em branco criada pelo 'read'
+        vim.cmd("normal ggdd")
+    end,
+})
+
+-- Função para anexar a placa Arduino
+local function AttachArduinoBoard()
+    -- Executa o comando para listar as placas conectadas
+    local output = vim.fn.system('arduino-cli board list')
+
+    -- Procura pela porta e FQBN na saída do comando
+    local port = output:match('(%S+%s+serial%s+%S+%s+%S+)') -- Extrai a porta
+    local fqbn = output:match('(%S+%s+serial%s+%S+%s+%S+%s+%S+)') -- Extrai o FQBN
+
+    -- Verifica se a porta e o FQBN foram detectados
+    if not port or not fqbn then
+        -- Usa valores padrão se a placa não for detectada
+        port = "/dev/ttyACM0"
+        fqbn = "arduino:avr:uno"
+        print("Placa não detectada. Usando valores padrão: Porta = " .. port .. ", FQBN = " .. fqbn)
+    else
+        print("Placa detectada: Porta = " .. port .. ", FQBN = " .. fqbn)
+    end
+
+    -- Monta o comando para anexar a placa Arduino
+    local command = 'arduino-cli board attach -p ' .. port .. ' -b ' .. fqbn .. ' %'
+
+    -- Executa o comando
+    vim.cmd('!' .. command)
+end
+
+-- Mapeia o comando para anexar a placa Arduino ao criar um novo arquivo .ino
+vim.api.nvim_create_autocmd("BufNewFile", {
+    pattern = "*.ino",
+    callback = AttachArduinoBoard,
+})
+
+-- Compila o código e copia o arquivo compile_commands.json ao criar um novo arquivo .ino
+vim.api.nvim_create_autocmd("BufNewFile", {
+    pattern = "*.ino",
+    callback = function()
+        -- Compila o código e copia o arquivo compile_commands.json
+        vim.cmd("!arduino-cli compile --build-path ./build && cp build/compile_commands.json . && rm -rf build/ .cache/")
+    end,
+})
